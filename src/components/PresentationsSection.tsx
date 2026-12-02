@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Play, Presentation as PresentationIcon } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Play, Presentation as PresentationIcon } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { RevealTitle } from "@/components/motion/RevealTitle";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -11,8 +11,12 @@ interface Presentation {
   eventKey: string;
   descKey: string;
   slides: number;
-  embedUrl: string;
+  /** Canva embed (iframe) */
+  embedUrl?: string;
+  /** Self-hosted page images (slideshow) */
+  images?: string[];
   viewUrl: string;
+  viewKey: string;
   caseUrl?: string;
 }
 
@@ -25,9 +29,69 @@ const presentations: Presentation[] = [
     slides: 15,
     embedUrl: "https://www.canva.com/design/DAHa7XtOzUo/gNHrBQy1ldw6IXt-mJvviw/view?embed",
     viewUrl: "https://www.canva.com/design/DAHa7XtOzUo/gNHrBQy1ldw6IXt-mJvviw/view",
+    viewKey: "presentations.open",
     caseUrl: "/projetos/starsense",
   },
+  {
+    id: "curio-mulher",
+    title: "Curió Mulher — Brandbook",
+    eventKey: "presentations.curio.event",
+    descKey: "presentations.curio.desc",
+    slides: 29,
+    images: Array.from({ length: 29 }, (_, i) => `/apresentacoes/curio-mulher/${String(i + 1).padStart(2, "0")}.webp`),
+    viewUrl: "/brandbook/curio-mulher.pdf",
+    viewKey: "presentations.open_pdf",
+    caseUrl: "/projetos/curio-mulher-brandbook",
+  },
 ];
+
+const SlideViewer = ({ p }: { p: Presentation }) => {
+  const { t } = useLanguage();
+  const images = p.images ?? [];
+  const [i, setI] = useState(0);
+  const go = (d: number) => setI((v) => (v + d + images.length) % images.length);
+
+  return (
+    <div
+      className="absolute inset-0"
+      tabIndex={0}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={`${t("presentations.alt")} ${p.title}`}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") go(1);
+        if (e.key === "ArrowLeft") go(-1);
+      }}
+    >
+      <img
+        src={images[i]}
+        alt={`${p.title} — ${i + 1}/${images.length}`}
+        className="h-full w-full object-contain"
+        loading={i === 0 ? "lazy" : "eager"}
+      />
+      {images[i + 1] && <link rel="prefetch" href={images[i + 1]} />}
+      <button
+        type="button"
+        onClick={() => go(-1)}
+        className="absolute left-2 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-foreground shadow transition hover:bg-primary hover:text-white"
+        aria-label={t("presentations.prev")}
+      >
+        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        onClick={() => go(1)}
+        className="absolute right-2 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-foreground shadow transition hover:bg-primary hover:text-white"
+        aria-label={t("presentations.next")}
+      >
+        <ChevronRight className="h-5 w-5" aria-hidden="true" />
+      </button>
+      <span className="absolute bottom-2 right-2 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white" aria-live="polite">
+        {i + 1} / {images.length}
+      </span>
+    </div>
+  );
+};
 
 const PresentationCard = ({ p }: { p: Presentation }) => {
   const { t } = useLanguage();
@@ -35,8 +99,10 @@ const PresentationCard = ({ p }: { p: Presentation }) => {
 
   return (
     <article className="rounded-[8px] border border-border bg-white p-3 sm:p-4">
-      <div className="relative aspect-video overflow-hidden rounded-[8px] bg-[#0B1530]">
-        {loaded ? (
+      <div className={`relative aspect-video overflow-hidden rounded-[8px] ${p.images ? "bg-muted" : "bg-[#0B1530]"}`}>
+        {p.images ? (
+          <SlideViewer p={p} />
+        ) : loaded ? (
           <iframe
             src={p.embedUrl}
             title={`${t("presentations.alt")} ${p.title}`}
@@ -76,7 +142,7 @@ const PresentationCard = ({ p }: { p: Presentation }) => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-extrabold text-foreground underline decoration-primary decoration-2 underline-offset-4"
           >
-            {t("presentations.open")}
+            {t(p.viewKey)}
             <ArrowUpRight className="btn-arrow h-4 w-4 text-primary" aria-hidden="true" />
           </a>
           {p.caseUrl && (
@@ -111,7 +177,7 @@ const PresentationsSection = () => {
           </p>
         </Reveal>
 
-        <div className="grid gap-6">
+        <div className="grid gap-6 lg:grid-cols-2">
           {presentations.map((p) => (
             <Reveal key={p.id}>
               <PresentationCard p={p} />
