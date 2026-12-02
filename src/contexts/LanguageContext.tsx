@@ -116,6 +116,16 @@ const translations: Record<Language, Record<string, string>> = {
  "skills.figma_desc": "Figma como fonte da verdade entre UX/UI e Design Engineering, do handoff ao código.",
 
  // Certificates
+ "nav.presentations": "Apresentações",
+ "presentations.bridge": "Sinal de palco",
+ "presentations.title": "Apresentações",
+ "presentations.subtitle": "Pitches e apresentações que montei para defender ideias diante de bancas, clientes e times.",
+ "presentations.play": "Assistir apresentação",
+ "presentations.open": "Abrir no Canva",
+ "presentations.case": "Ver o case completo",
+ "presentations.alt": "Apresentação",
+ "presentations.starsense.event": "NASA Space Apps Goiânia 2026 · 3º lugar",
+ "presentations.starsense.desc": "Pitch final do StarSense para a banca do hackathon: monitoramento da saúde de astronautas usando o sinal Wi-Fi do ambiente como sensor, com ESP32 e IA.",
  "certificates.bridge": "Sinal de aprendizado contínuo",
  "certificates.title": "Certificados",
  "certificates.subtitle": "Figma, Cursor AI, Design Tokens e Google Analytics: o que um time de UX/UI e Design Engineering usa no dia a dia.",
@@ -358,6 +368,16 @@ const translations: Record<Language, Record<string, string>> = {
  "skills.figma_desc": "Figma as the source of truth between UX/UI and Design Engineering, from handoff to code.",
 
  // Certificates
+ "nav.presentations": "Presentations",
+ "presentations.bridge": "Signal from the stage",
+ "presentations.title": "Presentations",
+ "presentations.subtitle": "Pitches and decks I built to defend ideas in front of judges, clients, and teams.",
+ "presentations.play": "Watch presentation",
+ "presentations.open": "Open in Canva",
+ "presentations.case": "See the full case",
+ "presentations.alt": "Presentation",
+ "presentations.starsense.event": "NASA Space Apps Goiânia 2026 · 3rd place",
+ "presentations.starsense.desc": "StarSense's final pitch to the hackathon judges: monitoring astronaut health using ambient Wi-Fi signals as a sensor, with ESP32 and AI.",
  "certificates.bridge": "Signal of continuous learning",
  "certificates.title": "Certificates",
  "certificates.subtitle": "Figma, Cursor AI, Design Tokens, and Google Analytics: what a UX/UI and Design Engineering team uses day to day.",

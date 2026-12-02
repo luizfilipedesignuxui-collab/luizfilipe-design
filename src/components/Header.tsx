@@ -14,6 +14,7 @@ import {
   Globe,
   Briefcase,
   type LucideIcon,
+  Presentation,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -69,6 +70,7 @@ const Header = () => {
       items: [
         { label: t("nav.process"), href: anchor("#processo"), icon: Workflow },
         { label: t("nav.projects"), href: anchor("#projetos"), icon: FolderOpen },
+        { label: t("nav.presentations"), href: anchor("#apresentacoes"), icon: Presentation },
         { label: t("nav.certificates"), href: anchor("#certificados"), icon: Award },
       ],
     },
