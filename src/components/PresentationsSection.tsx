@@ -23,7 +23,7 @@ interface Presentation {
 const presentations: Presentation[] = [
   {
     id: "starsense",
-    title: "StarSense — Pitch",
+    title: "Pitch StarSense",
     eventKey: "presentations.starsense.event",
     descKey: "presentations.starsense.desc",
     slides: 15,
@@ -34,7 +34,7 @@ const presentations: Presentation[] = [
   },
   {
     id: "curio-mulher",
-    title: "Curió Mulher — Brandbook",
+    title: "Brandbook Curió Mulher",
     eventKey: "presentations.curio.event",
     descKey: "presentations.curio.desc",
     slides: 29,
@@ -65,7 +65,7 @@ const SlideViewer = ({ p }: { p: Presentation }) => {
     >
       <img
         src={images[i]}
-        alt={`${p.title} — ${i + 1}/${images.length}`}
+        alt={`${p.title}, ${i + 1}/${images.length}`}
         className="h-full w-full object-contain"
         loading={i === 0 ? "lazy" : "eager"}
       />
