@@ -15,8 +15,8 @@ interface Presentation {
   embedUrl?: string;
   /** Self-hosted page images (slideshow) */
   images?: string[];
-  viewUrl: string;
-  viewKey: string;
+  viewUrl?: string;
+  viewKey?: string;
   caseUrl?: string;
 }
 
@@ -39,8 +39,6 @@ const presentations: Presentation[] = [
     descKey: "presentations.curio.desc",
     slides: 29,
     images: Array.from({ length: 29 }, (_, i) => `/apresentacoes/curio-mulher/${String(i + 1).padStart(2, "0")}.webp`),
-    viewUrl: "/brandbook/curio-mulher.pdf",
-    viewKey: "presentations.open_pdf",
     caseUrl: "/projetos/curio-mulher-brandbook",
   },
 ];
@@ -136,6 +134,7 @@ const PresentationCard = ({ p }: { p: Presentation }) => {
         <h3 className="font-display text-2xl text-primary leading-tight mb-2">{p.title}</h3>
         <p className="text-sm md:text-base text-muted-foreground mb-4 max-w-2xl">{t(p.descKey)}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
+          {p.viewUrl && p.viewKey && (
           <a
             href={p.viewUrl}
             target="_blank"
@@ -145,6 +144,7 @@ const PresentationCard = ({ p }: { p: Presentation }) => {
             {t(p.viewKey)}
             <ArrowUpRight className="btn-arrow h-4 w-4 text-primary" aria-hidden="true" />
           </a>
+          )}
           {p.caseUrl && (
             <a
               href={p.caseUrl}
